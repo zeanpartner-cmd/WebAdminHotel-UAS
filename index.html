@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Sapphire Hotel – Reservasi Online</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <!-- File CSS kita sendiri -->
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- ══════════════════════════════
+       NAVBAR (Menu Navigasi Atas)
+  ══════════════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-brand">
+      <div class="nav-logo">💎</div>
+      <div class="nav-nama">The <span>Sapphire</span></div>
+    </div>
+
+    <!-- Menu navigasi desktop -->
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#beranda"  onclick="tutupMenu()">Beranda</a></li>
+      <li><a href="#kamar"    onclick="tutupMenu()">Kamar</a></li>
+      <li><a href="#booking"  onclick="tutupMenu()">Booking</a></li>
+      <li><a href="#kontak"   onclick="tutupMenu()">Kontak</a></li>
+    </ul>
+
+    <!-- Tombol hamburger untuk HP -->
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+
+  <!-- ══════════════════════════════
+       SECTION 1: BERANDA / HERO
+  ══════════════════════════════ -->
+  <section id="beranda">
+    <div class="hero-content">
+      <div class="hero-tag">⭐ Bintang 5 · Jakarta Selatan</div>
+
+      <h1 class="hero-judul">
+        The <span>Sapphire</span><br/>Hotel &amp; Resort
+      </h1>
+
+      <p class="hero-sub">
+        Rasakan kemewahan sejati di jantung kota. Setiap momen bersama kami
+        adalah pengalaman yang tak terlupakan.
+      </p>
+
+      <!-- Statistik singkat hotel -->
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="angka">120+</div>
+          <div class="keterangan">Kamar Mewah</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="angka">15</div>
+          <div class="keterangan">Tahun Pengalaman</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <div class="angka">4.9</div>
+          <div class="keterangan">Rating Tamu</div>
+        </div>
+      </div>
+
+      <!-- Tombol CTA menuju form booking -->
+      <a href="#booking" class="btn-hero">Reservasi Sekarang</a>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════
+       SECTION 1B: PREVIEW KAMAR DI BERANDA
+       Strip kamar horizontal — tampil di bawah hero
+  ══════════════════════════════ -->
+  <section id="kamar-preview">
+    <div class="container">
+
+      <div class="preview-header">
+        <p class="section-tag">Pilihan Unggulan</p>
+        <h2 class="section-judul">Kamar &amp; <span>Tarif</span></h2>
+        <div class="divider-emas"></div>
+      </div>
+
+      <!-- Strip 3 kamar horizontal -->
+      <div class="preview-strip" id="previewStrip">
+        <!-- Diisi otomatis oleh JavaScript: renderPreviewKamar() -->
+      </div>
+
+      <!-- Tombol lihat semua -->
+      <div class="preview-lihat-semua">
+        <a href="#kamar" class="btn-lihat-semua">Lihat Semua Kamar →</a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════
+       SECTION 2: DAFTAR KAMAR
+  ══════════════════════════════ -->
+  <section id="kamar">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Pilihan Kamar</p>
+        <h2 class="section-judul">Temukan <span>Kenyamanan</span> Anda</h2>
+        <div class="divider-emas"></div>
+        <p class="section-desc">
+          Setiap kamar dirancang untuk memberikan pengalaman menginap terbaik
+          dengan fasilitas premium.
+        </p>
+      </div>
+
+      <!--
+        div#kamarGrid ini akan diisi otomatis oleh JavaScript.
+        Lihat fungsi renderKamar() di file js/app.js
+      -->
+      <div class="kamar-grid" id="kamarGrid"></div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════
+       SECTION 3: FORM BOOKING
+  ══════════════════════════════ -->
+  <section id="booking">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Reservasi Online</p>
+        <h2 class="section-judul">Buat <span>Pemesanan</span></h2>
+        <div class="divider-emas"></div>
+      </div>
+
+      <div class="booking-wrapper">
+
+        <!-- ── SIDEBAR KIRI: Info penting ── -->
+        <div class="booking-sidebar">
+          <h3>Informasi Penting</h3>
+          <p>Pesan kamar dengan mudah dan nikmati pengalaman menginap terbaik.</p>
+
+          <div class="sidebar-info">
+            <div class="sidebar-item">
+              <div class="sidebar-ikon">🕐</div>
+              <div class="sidebar-teks">
+                <strong>Check-in &amp; Check-out</strong>
+                <span>Check-in: 14.00 WIB<br/>Check-out: 12.00 WIB</span>
+              </div>
+            </div>
+            <div class="sidebar-item">
+              <div class="sidebar-ikon">🍳</div>
+              <div class="sidebar-teks">
+                <strong>Sarapan Gratis</strong>
+                <span>Tersedia untuk semua tipe kamar</span>
+              </div>
+            </div>
+            <div class="sidebar-item">
+              <div class="sidebar-ikon">🚗</div>
+              <div class="sidebar-teks">
+                <strong>Parkir Gratis</strong>
+                <span>Area parkir luas &amp; aman 24 jam</span>
+              </div>
+            </div>
+            <div class="sidebar-item">
+              <div class="sidebar-ikon">🔄</div>
+              <div class="sidebar-teks">
+                <strong>Batalkan Gratis</strong>
+                <span>Pembatalan gratis hingga 24 jam sebelum check-in</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── AREA FORM KANAN ── -->
+        <div class="booking-form-area">
+          <div class="form-title">Form Reservasi</div>
+          <div class="form-subtitle">Lengkapi data di bawah untuk melanjutkan pemesanan</div>
+
+          <!-- Input: Nama -->
+          <div class="form-row">
+            <div class="form-group full">
+              <label for="nama">Nama Lengkap Pemesan</label>
+              <input type="text" id="nama" placeholder="Contoh: Budi Santoso"/>
+              <span class="pesan-error" id="err-nama">Nama tidak boleh kosong</span>
+            </div>
+          </div>
+
+          <!-- Input: Tanggal -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="checkin">Tanggal Check-in</label>
+              <input type="date" id="checkin"/>
+              <span class="pesan-error" id="err-checkin">Pilih tanggal check-in</span>
+            </div>
+            <div class="form-group">
+              <label for="checkout">Tanggal Check-out</label>
+              <input type="date" id="checkout"/>
+              <span class="pesan-error" id="err-checkout">Pilih tanggal check-out</span>
+            </div>
+          </div>
+
+          <!-- Input: Tipe kamar & jumlah -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tipeKamar">Tipe Kamar</label>
+              <select id="tipeKamar" onchange="hitungHarga()">
+                <option value="">-- Pilih Tipe --</option>
+                <option value="Standard">Standard – Rp 500.000/malam</option>
+                <option value="Deluxe">Deluxe – Rp 900.000/malam</option>
+                <option value="Suite">Suite – Rp 1.800.000/malam</option>
+              </select>
+              <span class="pesan-error" id="err-kamar">Pilih tipe kamar</span>
+            </div>
+            <div class="form-group">
+              <label for="jumlahKamar">Jumlah Kamar</label>
+              <input type="number" id="jumlahKamar" min="1" max="10" value="1"
+                     placeholder="1" oninput="hitungHarga()"/>
+              <span class="pesan-error" id="err-jumlah">Masukkan jumlah kamar (1–10)</span>
+            </div>
+          </div>
+
+          <!-- Preview harga real-time -->
+          <div class="preview-harga" id="previewHarga">
+            <div class="preview-kiri">
+              <div class="preview-label">Ringkasan</div>
+              <div class="preview-detail" id="previewDetail">Lengkapi form untuk melihat harga</div>
+            </div>
+            <div class="preview-total">
+              <div class="total-label">Total</div>
+              <div class="total-angka" id="previewTotal">—</div>
+            </div>
+          </div>
+
+          <!-- Tombol submit -->
+          <button class="btn-pesan" onclick="prosesBooking()">
+            ✨ Pesan Sekarang
+          </button>
+        </div><!-- /booking-form-area -->
+
+      </div><!-- /booking-wrapper -->
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════
+       SECTION 4: KONTAK
+  ══════════════════════════════ -->
+  <section id="kontak">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Hubungi Kami</p>
+        <h2 class="section-judul">Siap <span>Membantu</span> Anda</h2>
+        <div class="divider-emas"></div>
+      </div>
+
+      <div class="kontak-grid">
+        <div class="kontak-card">
+          <div class="kontak-ikon">📍</div>
+          <h4>Alamat</h4>
+          <p>Jl. Sudirman No. 88, Senayan<br/>Jakarta Selatan 12190</p>
+        </div>
+        <div class="kontak-card">
+          <div class="kontak-ikon">📞</div>
+          <h4>Telepon</h4>
+          <p>(021) 5500-8800<br/>Tersedia 24 jam / 7 hari</p>
+        </div>
+        <div class="kontak-card">
+          <div class="kontak-ikon">✉️</div>
+          <h4>Email</h4>
+          <p>reservasi@thesapphire.id<br/>info@thesapphire.id</p>
+        </div>
+        <div class="kontak-card">
+          <div class="kontak-ikon">🌐</div>
+          <h4>Media Sosial</h4>
+          <p>@thesapphirehotel<br/>Instagram · Facebook · TikTok</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════
+       FOOTER
+  ══════════════════════════════ -->
+  <footer>
+    <p>&copy; 2025 <strong>The Sapphire Hotel &amp; Resort</strong>. All rights reserved.</p>
+  </footer>
+
+
+  <!-- ══════════════════════════════
+       MODAL KONFIRMASI BOOKING
+       (tersembunyi, muncul setelah form disubmit)
+  ══════════════════════════════ -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-ikon">✅</div>
+      <h2>Pemesanan Berhasil!</h2>
+      <p class="modal-sub">Terima kasih telah mempercayakan penginapan Anda kepada kami.</p>
+
+      <!-- Detail pesanan diisi oleh JavaScript -->
+      <div class="modal-detail" id="modalDetail"></div>
+
+      <button class="btn-tutup" onclick="tutupModal()">Tutup &amp; Kembali</button>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════
+       FILE JAVASCRIPT
+       (selalu letakkan di bawah sebelum </body>)
+  ══════════════════════════════ -->
+  <script src="js/app.js"></script>
+
+</body>
+</html>

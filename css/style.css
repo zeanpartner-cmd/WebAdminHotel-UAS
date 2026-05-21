@@ -1,0 +1,1223 @@
+/* ================================================================
+   FILE: css/style.css
+   DESKRIPSI: Semua tampilan visual website The Sapphire Hotel
+   DIBUAT UNTUK: Pemula yang ingin belajar HTML + CSS + JS
+   ================================================================ */
+
+
+/* ────────────────────────────────────────────────────────────────
+   1. CSS VARIABLES (Variabel Warna & Ukuran)
+   ──────────────────────────────────────────
+   Dengan CSS variables, kita cukup ganti satu tempat jika ingin
+   mengubah warna tema di seluruh website.
+   Cara pakai: var(--nama-variabel)
+──────────────────────────────────────────────────────────────── */
+:root {
+  /* Warna utama */
+  --navy:         #0b1f3a;       /* Biru sangat gelap – warna utama */
+  --biru:         #1a4a7a;       /* Biru tua */
+  --biru-mid:     #2563a8;       /* Biru sedang */
+  --biru-terang:  #4a90d9;       /* Biru cerah */
+  --emas:         #c9a84c;       /* Emas – warna aksen */
+  --emas-muda:    #e8cc7e;       /* Emas muda */
+
+  /* Warna netral */
+  --putih:        #ffffff;
+  --abu-terang:   #f4f6f9;       /* Latar belakang halaman */
+  --abu-mid:      #e2e8f0;       /* Border / garis */
+  --abu-teks:     #64748b;       /* Warna teks sekunder */
+  --gelap:        #1e293b;       /* Warna teks utama */
+
+  /* Bayangan (shadow) */
+  --shadow-sm:    0 2px 8px rgba(11, 31, 58, 0.08);
+  --shadow-md:    0 8px 32px rgba(11, 31, 58, 0.12);
+  --shadow-lg:    0 20px 60px rgba(11, 31, 58, 0.18);
+
+  /* Sudut membulat (border-radius) */
+  --radius:       16px;
+  --radius-sm:    10px;
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   2. RESET & BASE STYLES
+   ──────────────────────
+   Reset menghapus gaya bawaan browser supaya tampilan konsisten
+   di semua browser (Chrome, Firefox, Safari, dll).
+──────────────────────────────────────────────────────────────── */
+
+/* Semua elemen: hilangkan margin & padding default, box sizing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;   /* Lebar elemen sudah termasuk padding */
+  margin: 0;
+  padding: 0;
+}
+
+/* Scroll halaman menjadi animasi halus */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--abu-terang);
+  color: var(--gelap);
+  line-height: 1.6;           /* Jarak antar baris teks */
+}
+
+/* Scrollbar kustom (hanya Chrome/Edge) */
+::-webkit-scrollbar        { width: 6px; }
+::-webkit-scrollbar-track  { background: var(--abu-mid); }
+::-webkit-scrollbar-thumb  { background: var(--biru-mid); border-radius: 3px; }
+
+
+/* ────────────────────────────────────────────────────────────────
+   3. NAVBAR (Menu Navigasi Atas)
+──────────────────────────────────────────────────────────────── */
+nav {
+  position: fixed;              /* Menempel di atas saat halaman di-scroll */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;                 /* Tampil di atas semua elemen lain */
+  background: rgba(11, 31, 58, 0.96);
+  backdrop-filter: blur(12px);  /* Efek kaca blur di belakang navbar */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem;
+  height: 68px;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+}
+
+/* Logo kiri */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nav-logo {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, var(--emas), var(--emas-muda));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.nav-nama {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--putih);
+  letter-spacing: 0.04em;
+}
+
+.nav-nama span {
+  color: var(--emas);           /* Kata "Sapphire" berwarna emas */
+}
+
+/* Daftar link menu */
+.nav-links {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;             /* Hilangkan bullet list */
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.45rem 1rem;
+  border-radius: 30px;
+  transition: background 0.2s, color 0.2s;  /* Animasi hover halus */
+}
+
+.nav-links a:hover,
+.nav-links a.aktif {
+  background: var(--emas);
+  color: var(--navy);
+}
+
+/* Tombol hamburger (hanya tampil di HP) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2.5px;
+  background: var(--putih);
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   4. SECTION BERANDA / HERO
+──────────────────────────────────────────────────────────────── */
+#beranda {
+  min-height: 100vh;            /* Tinggi penuh layar */
+  /* Dua layer background: gradien gelap di atas foto */
+  background:
+    linear-gradient(
+      165deg,
+      rgba(11, 31, 58, 0.88) 0%,
+      rgba(26, 74, 122, 0.6) 55%,
+      rgba(11, 31, 58, 0.3) 100%
+    ),
+    url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1600&q=80')
+    center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 1.5rem 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gradasi bawah hero menuju section berikutnya */
+#beranda::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to top, var(--abu-terang), transparent);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;                   /* Di atas pseudo-element ::after */
+  max-width: 700px;
+}
+
+/* Label kecil di atas judul */
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(201, 168, 76, 0.15);
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  color: var(--emas-muda);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.4rem 1.2rem;
+  border-radius: 30px;
+  margin-bottom: 1.5rem;
+}
+
+/* Judul besar hero */
+.hero-judul {
+  font-family: 'Cormorant Garamond', serif;
+  /* clamp(min, preferred, max) = responsif otomatis */
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 700;
+  color: var(--putih);
+  line-height: 1.08;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  margin-bottom: 1rem;
+}
+
+.hero-judul span {
+  color: var(--emas);
+  font-style: italic;
+}
+
+/* Teks deskripsi singkat */
+.hero-sub {
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 300;
+  max-width: 500px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.8;
+}
+
+/* Statistik hotel (120+ kamar, dll) */
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+  align-items: center;
+}
+
+.hero-stat { text-align: center; }
+
+.hero-stat .angka {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--emas);
+  line-height: 1;
+}
+
+.hero-stat .keterangan {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Garis pembatas vertikal antar statistik */
+.hero-divider {
+  width: 1px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Tombol CTA utama */
+.btn-hero {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--emas), var(--emas-muda));
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  box-shadow: 0 8px 30px rgba(201, 168, 76, 0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-hero:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px rgba(201, 168, 76, 0.45);
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   5. KOMPONEN UMUM (dipakai banyak section)
+──────────────────────────────────────────────────────────────── */
+section {
+  padding: 6rem 1.5rem;
+}
+
+/* Pembungkus konten agar tidak terlalu lebar di layar besar */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Header setiap section (judul + keterangan di tengah) */
+.section-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--biru-mid);
+  margin-bottom: 0.6rem;
+}
+
+.section-judul {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.15;
+  margin-bottom: 0.8rem;
+}
+
+.section-judul span {
+  color: var(--biru-mid);
+  font-style: italic;
+}
+
+.section-desc {
+  color: var(--abu-teks);
+  max-width: 520px;
+  margin: 0 auto;
+  font-size: 1rem;
+}
+
+/* Garis dekoratif emas di bawah judul */
+.divider-emas {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(to right, var(--emas), var(--emas-muda));
+  border-radius: 2px;
+  margin: 0.8rem auto 0;
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   6. SECTION KAMAR
+──────────────────────────────────────────────────────────────── */
+#kamar {
+  background: var(--putih);
+}
+
+/* Grid kartu kamar – auto-fit menyesuaikan jumlah kolom otomatis */
+.kamar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+/* Satu kartu kamar */
+.kamar-card {
+  background: var(--putih);
+  border-radius: var(--radius);
+  overflow: hidden;             /* Gambar tidak menonjol keluar sudut */
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--abu-mid);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.kamar-card:hover {
+  transform: translateY(-6px); /* Naik sedikit saat di-hover */
+  box-shadow: var(--shadow-lg);
+}
+
+/* Area foto kamar */
+.kamar-img {
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+/* Label di sudut foto (misal: "Terpopuler") */
+.kamar-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: rgba(11, 31, 58, 0.85);
+  color: var(--emas);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.9rem;
+  border-radius: 20px;
+  backdrop-filter: blur(4px);
+}
+
+/* Variasi badge untuk "Terpopuler" */
+.kamar-badge.popular {
+  background: linear-gradient(135deg, var(--emas), var(--emas-muda));
+  color: var(--navy);
+}
+
+/* Isi kartu bawah foto */
+.kamar-body {
+  padding: 1.6rem;
+}
+
+.kamar-nama {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.3rem;
+}
+
+/* Harga per malam */
+.kamar-harga {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-bottom: 1.2rem;
+}
+
+.harga-angka {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--biru-mid);
+}
+
+.harga-label {
+  font-size: 0.83rem;
+  color: var(--abu-teks);
+}
+
+/* Daftar fasilitas (chip/tag kecil) */
+.kamar-fasilitas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.fasilitas-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--abu-terang);
+  color: var(--gelap);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+  border: 1px solid var(--abu-mid);
+}
+
+/* Tombol "Pilih Kamar Ini" */
+.btn-pilih {
+  width: 100%;
+  background: linear-gradient(135deg, var(--navy), var(--biru));
+  color: var(--putih);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.85rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.btn-pilih:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   7. SECTION BOOKING (Form Pemesanan)
+──────────────────────────────────────────────────────────────── */
+#booking {
+  background: var(--abu-terang);
+}
+
+/* Pembungkus 2 kolom: sidebar kiri + form kanan */
+.booking-wrapper {
+  background: var(--putih);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;   /* Sidebar lebih kecil */
+}
+
+/* ── Sidebar Kiri ── */
+.booking-sidebar {
+  background: linear-gradient(160deg, var(--navy) 0%, var(--biru) 100%);
+  padding: 3rem 2.5rem;
+  color: var(--putih);
+}
+
+.booking-sidebar h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--putih);
+}
+
+.booking-sidebar > p {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+}
+
+.sidebar-info {
+  margin-top: 1rem;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.sidebar-ikon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.sidebar-teks strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--emas-muda);
+  margin-bottom: 0.2rem;
+}
+
+.sidebar-teks span {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* ── Area Form Kanan ── */
+.booking-form-area {
+  padding: 3rem 2.5rem;
+}
+
+.form-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.3rem;
+}
+
+.form-subtitle {
+  font-size: 0.88rem;
+  color: var(--abu-teks);
+  margin-bottom: 2rem;
+}
+
+/* Baris grid 2 kolom dalam form */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+/* Satu grup input (label + input/select + pesan error) */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* .full = input yang mengambil lebar penuh (span 2 kolom) */
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--biru);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Gaya input dan select */
+.form-group input,
+.form-group select {
+  border: 2px solid var(--abu-mid);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  color: var(--gelap);
+  background: var(--abu-terang);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+/* Efek saat input sedang aktif/fokus */
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--biru-mid);
+  box-shadow: 0 0 0 4px rgba(37, 99, 168, 0.1);
+  background: var(--putih);
+}
+
+/* Border merah saat ada error validasi */
+.form-group input.error,
+.form-group select.error {
+  border-color: #e53e3e;
+  box-shadow: 0 0 0 4px rgba(229, 62, 62, 0.1);
+}
+
+/* Pesan error di bawah input (tersembunyi secara default) */
+.pesan-error {
+  font-size: 0.75rem;
+  color: #e53e3e;
+  margin-top: 0.2rem;
+  display: none;              /* Ditampilkan oleh JavaScript saat error */
+}
+
+/* Kotak preview harga real-time */
+.preview-harga {
+  background: linear-gradient(135deg, var(--abu-terang), #eef2f8);
+  border: 1px solid var(--abu-mid);
+  border-radius: var(--radius-sm);
+  padding: 1.2rem 1.5rem;
+  margin: 1.2rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s;
+}
+
+.preview-kiri .preview-label {
+  font-size: 0.8rem;
+  color: var(--abu-teks);
+  margin-bottom: 0.2rem;
+}
+
+.preview-kiri .preview-detail {
+  font-size: 0.88rem;
+  color: var(--gelap);
+  font-weight: 500;
+}
+
+.preview-total {
+  text-align: right;
+}
+
+.preview-total .total-label {
+  font-size: 0.75rem;
+  color: var(--abu-teks);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.preview-total .total-angka {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--biru-mid);
+  line-height: 1;
+}
+
+/* Tombol submit pemesanan */
+.btn-pesan {
+  width: 100%;
+  background: linear-gradient(135deg, var(--emas) 0%, var(--emas-muda) 100%);
+  color: var(--navy);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(201, 168, 76, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+  margin-top: 0.5rem;
+}
+
+.btn-pesan:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(201, 168, 76, 0.4);
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   8. MODAL KONFIRMASI
+   ──────────────────
+   Modal = jendela pop-up yang muncul di tengah layar.
+   Default: tidak terlihat (opacity: 0, pointer-events: none)
+   Aktif saat class "tampil" ditambahkan oleh JavaScript
+──────────────────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;                     /* Kependekan dari top:0 right:0 bottom:0 left:0 */
+  z-index: 9999;
+  background: rgba(11, 31, 58, 0.7);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  pointer-events: none;         /* Tidak bisa diklik saat tersembunyi */
+  transition: opacity 0.35s;
+}
+
+/* Saat class "tampil" ditambahkan JS → modal muncul */
+.modal-overlay.tampil {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Kotak modal di tengah */
+.modal {
+  background: var(--putih);
+  border-radius: 20px;
+  padding: 2.5rem;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  transform: scale(0.9) translateY(20px);  /* Awalnya sedikit mengecil & turun */
+  transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Animasi modal muncul: skala kembali normal */
+.modal-overlay.tampil .modal {
+  transform: scale(1) translateY(0);
+}
+
+/* Ikon centang hijau */
+.modal-ikon {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin: 0 auto 1.5rem;
+  box-shadow: 0 8px 24px rgba(34, 197, 94, 0.3);
+}
+
+.modal h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-align: center;
+  margin-bottom: 0.4rem;
+}
+
+.modal-sub {
+  text-align: center;
+  color: var(--abu-teks);
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+/* Tabel detail pesanan di dalam modal */
+.modal-detail {
+  background: var(--abu-terang);
+  border-radius: var(--radius-sm);
+  padding: 1.3rem 1.5rem;
+  margin-bottom: 1.8rem;
+}
+
+/* Satu baris detail (misal: "Nama: Budi Santoso") */
+.modal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--abu-mid);
+  font-size: 0.92rem;
+}
+
+.modal-row:last-child {
+  border-bottom: none;
+}
+
+.modal-row .key {
+  color: var(--abu-teks);
+  font-size: 0.85rem;
+}
+
+.modal-row .val {
+  font-weight: 600;
+  color: var(--gelap);
+}
+
+/* Total harga – lebih besar dan berwarna */
+.modal-row .val.total {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--biru-mid);
+}
+
+/* Tombol tutup modal */
+.btn-tutup {
+  width: 100%;
+  background: linear-gradient(135deg, var(--navy), var(--biru));
+  color: var(--putih);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.9rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  letter-spacing: 0.05em;
+}
+
+.btn-tutup:hover {
+  opacity: 0.85;
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   9. SECTION KONTAK
+──────────────────────────────────────────────────────────────── */
+#kontak {
+  background: var(--putih);
+}
+
+/* Grid 4 kolom (otomatis menyesuaikan) */
+.kontak-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.kontak-card {
+  background: var(--abu-terang);
+  border-radius: var(--radius);
+  padding: 2rem 1.8rem;
+  text-align: center;
+  border: 1px solid var(--abu-mid);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.kontak-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.kontak-ikon {
+  width: 58px;
+  height: 58px;
+  background: linear-gradient(135deg, var(--navy), var(--biru-mid));
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin: 0 auto 1.2rem;
+}
+
+.kontak-card h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.4rem;
+}
+
+.kontak-card p {
+  font-size: 0.88rem;
+  color: var(--abu-teks);
+  line-height: 1.6;
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   10. FOOTER
+──────────────────────────────────────────────────────────────── */
+footer {
+  background: var(--navy);
+  color: rgba(255, 255, 255, 0.55);
+  text-align: center;
+  padding: 2rem 1.5rem;
+  font-size: 0.85rem;
+}
+
+footer strong {
+  color: var(--emas);
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   11. RESPONSIVE – MEDIA QUERIES
+   ─────────────────────────────
+   Aturan khusus untuk layar lebih kecil (tablet & HP).
+   Format: @media (max-width: LEBAR) { ... }
+──────────────────────────────────────────────────────────────── */
+
+/* Tablet ke bawah (layar ≤ 900px) */
+@media (max-width: 900px) {
+  /* Booking wrapper jadi 1 kolom (sidebar di atas, form di bawah) */
+  .booking-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-sidebar {
+    padding: 2rem;
+  }
+}
+
+/* HP (layar ≤ 768px) */
+@media (max-width: 768px) {
+  /* Sembunyikan link navbar desktop */
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: var(--navy);
+    padding: 1rem;
+    gap: 0.4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Saat hamburger diklik, class "buka" ditambahkan JS → menu muncul */
+  .nav-links.buka {
+    display: flex;
+  }
+
+  /* Tampilkan tombol hamburger */
+  .hamburger {
+    display: flex;
+  }
+
+  /* Form row jadi 1 kolom di HP */
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-form-area {
+    padding: 2rem;
+  }
+}
+
+/* HP kecil (layar ≤ 480px) */
+@media (max-width: 480px) {
+  .hero-stats {
+    gap: 1.2rem;
+  }
+
+  /* Sembunyikan garis pembatas antar statistik */
+  .hero-divider {
+    display: none;
+  }
+}
+
+
+/* ================================================================
+   SECTION: PREVIEW KAMAR DI BERANDA
+   Strip 3 kartu kamar horizontal tampil langsung di bawah hero.
+   ================================================================ */
+
+#kamar-preview {
+  background: #f5f7fa;
+  padding: 5rem 0 4rem;
+  position: relative;
+}
+
+/* Header preview mirip section-header tapi lebih compact */
+.preview-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+/* ── Strip kartu: 3 kolom sama rata ── */
+.preview-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* ── Satu kartu preview ── */
+.preview-card {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(26, 74, 122, 0.08);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.preview-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 36px rgba(26, 74, 122, 0.16);
+}
+
+/* ── Foto kamar ── */
+.preview-foto {
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Overlay gelap tipis di foto */
+.preview-foto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(26, 74, 122, 0.45) 100%);
+}
+
+/* ── Badge di sudut foto ── */
+.preview-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  backdrop-filter: blur(4px);
+}
+
+.preview-badge.popular {
+  background: linear-gradient(135deg, var(--emas), var(--emas-muda));
+  color: var(--navy);
+}
+
+/* ── Harga di pojok kanan bawah foto ── */
+.preview-harga-foto {
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  z-index: 2;
+  text-align: right;
+}
+
+.preview-harga-angka {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+}
+
+.preview-harga-label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.8);
+  letter-spacing: 0.5px;
+}
+
+/* ── Body kartu ── */
+.preview-body {
+  padding: 1.25rem 1.4rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.75rem;
+}
+
+.preview-nama {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+/* ── Fasilitas chips ── */
+.preview-fasilitas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preview-tag {
+  font-size: 11px;
+  background: #edf2f9;
+  color: var(--biru-mid);
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ── Tombol pilih di dalam kartu ── */
+.preview-btn {
+  margin-top: auto;
+  padding: 10px;
+  background: linear-gradient(135deg, var(--biru), var(--biru-mid));
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.preview-btn:hover { opacity: 0.88; }
+
+/* ── Tombol "Lihat Semua" ── */
+.preview-lihat-semua {
+  text-align: center;
+  margin-top: 2.5rem;
+}
+
+.btn-lihat-semua {
+  display: inline-block;
+  padding: 12px 32px;
+  border: 2px solid var(--biru-mid);
+  border-radius: 999px;
+  color: var(--biru-mid);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.btn-lihat-semua:hover {
+  background: var(--biru-mid);
+  color: #fff;
+}
+
+/* ── Responsive: tablet 2 kolom ── */
+@media (max-width: 900px) {
+  .preview-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .preview-strip .preview-card:last-child {
+    grid-column: 1 / -1;
+    max-width: 440px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+/* ── Responsive: HP 1 kolom ── */
+@media (max-width: 600px) {
+  #kamar-preview {
+    padding: 3.5rem 0 3rem;
+  }
+
+  .preview-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-strip .preview-card:last-child {
+    grid-column: auto;
+    max-width: 100%;
+  }
+
+  .preview-foto {
+    height: 180px;
+  }
+}

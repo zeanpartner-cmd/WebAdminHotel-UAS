@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin – Daftar Booking | The Sapphire Hotel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:  #0d2137;
+      --biru:  #1a4a7a;
+      --biru-mid: #2563a8;
+      --emas:  #c9a84c;
+      --emas-muda: #e8cc7e;
+      --abu:   #f5f7fa;
+      --border:#e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--abu); color: #1a202c; }
+
+    /* ── HEADER ── */
+    .admin-header {
+      background: linear-gradient(135deg, var(--navy), var(--biru));
+      color: #fff;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .admin-brand { display: flex; align-items: center; gap: 12px; }
+    .admin-brand h1 { font-family: 'Cormorant Garamond', serif; font-size: 22px; letter-spacing: 1px; }
+    .admin-brand span { font-size: 12px; opacity: .7; }
+    .admin-sub { font-size: 12px; opacity: .65; }
+
+    /* ── STATS ── */
+    .stats-bar {
+      display: flex;
+      gap: 16px;
+      padding: 24px 32px 0;
+      flex-wrap: wrap;
+    }
+    .stat-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 24px;
+      min-width: 140px;
+      text-align: center;
+    }
+    .stat-box .angka { font-size: 28px; font-weight: 600; color: var(--biru-mid); }
+    .stat-box .label { font-size: 11px; color: #718096; text-transform: uppercase; letter-spacing: .5px; margin-top: 3px; }
+    .stat-box.total  .angka { color: var(--navy); }
+    .stat-box.pending .angka { color: #d69e2e; }
+    .stat-box.konfirmasi .angka { color: #38a169; }
+
+    /* ── MAIN ── */
+    .main { padding: 24px 32px 48px; }
+
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-bar input,
+    .filter-bar select {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      background: #fff;
+      outline: none;
+    }
+    .filter-bar input:focus,
+    .filter-bar select:focus { border-color: var(--biru-mid); }
+    .filter-bar input { flex: 1; min-width: 180px; }
+
+    /* ── TABLE ── */
+    .table-wrap {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    thead { background: var(--navy); color: #fff; }
+    th { padding: 12px 16px; text-align: left; font-weight: 500; font-size: 11px; letter-spacing: .5px; text-transform: uppercase; white-space: nowrap; }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background .12s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #f7faff; }
+    td { padding: 12px 16px; vertical-align: middle; color: #4a5568; }
+    td.bold { font-weight: 600; color: #1a202c; }
+    td.kode { font-family: monospace; font-weight: 600; color: var(--biru-mid); }
+    td.total { font-weight: 600; color: var(--navy); }
+
+    /* Status badge */
+    .badge-status {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+    }
+    .s-pending      { background: #fefcbf; color: #744210; }
+    .s-dikonfirmasi { background: #c6f6d5; color: #22543d; }
+    .s-checkin      { background: #bee3f8; color: #2a4365; }
+    .s-checkout     { background: #e9d8fd; color: #44337a; }
+    .s-dibatalkan   { background: #fed7d7; color: #742a2a; }
+
+    /* Select status in row */
+    .select-status {
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 11px;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      background: #fff;
+    }
+
+    /* Empty state */
+    .empty { text-align: center; padding: 48px; color: #a0aec0; font-size: 14px; }
+
+    /* Loading / error banner */
+    .banner {
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    .banner.loading { background: #ebf8ff; color: #2c5282; border: 1px solid #bee3f8; }
+    .banner.error   { background: #fff5f5; color: #742a2a; border: 1px solid #fed7d7; }
+
+    @media (max-width: 700px) {
+      .admin-header, .stats-bar, .main { padding-left: 16px; padding-right: 16px; }
+      th:nth-child(4), td:nth-child(4),
+      th:nth-child(5), td:nth-child(5) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="admin-header">
+    <div class="admin-brand">
+      <div>💎</div>
+      <div>
+        <h1>The Sapphire — Admin</h1>
+        <span>Panel manajemen booking</span>
+      </div>
+    </div>
+    <div class="admin-sub">← <a href="index.html" style="color:#e8cc7e;">Kembali ke website</a></div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat-box total">
+      <div class="angka" id="statTotal">–</div>
+      <div class="label">Total Booking</div>
+    </div>
+    <div class="stat-box pending">
+      <div class="angka" id="statPending">–</div>
+      <div class="label">Pending</div>
+    </div>
+    <div class="stat-box konfirmasi">
+      <div class="angka" id="statKonfirmasi">–</div>
+      <div class="label">Dikonfirmasi</div>
+    </div>
+    <div class="stat-box" style="margin-left:auto;">
+      <div class="angka" id="statPendapatan" style="font-size:18px;color:var(--emas);">–</div>
+      <div class="label">Total Pendapatan</div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div id="banner" class="banner loading">⏳ Memuat data booking dari database...</div>
+
+    <!-- Filter -->
+    <div class="filter-bar">
+      <input type="text" id="cariNama" placeholder="🔍  Cari nama tamu..." oninput="filterData()"/>
+      <select id="filterStatus" onchange="filterData()">
+        <option value="">Semua Status</option>
+        <option value="pending">Pending</option>
+        <option value="dikonfirmasi">Dikonfirmasi</option>
+        <option value="checkin">Check-in</option>
+        <option value="checkout">Check-out</option>
+        <option value="dibatalkan">Dibatalkan</option>
+      </select>
+      <select id="filterKamar" onchange="filterData()">
+        <option value="">Semua Kamar</option>
+        <option value="Standard">Standard</option>
+        <option value="Deluxe">Deluxe</option>
+        <option value="Suite">Suite</option>
+      </select>
+    </div>
+
+    <!-- Tabel -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Kode Booking</th>
+            <th>Nama Tamu</th>
+            <th>Kamar</th>
+            <th>Check-in</th>
+            <th>Check-out</th>
+            <th>Malam</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Waktu Pesan</th>
+          </tr>
+        </thead>
+        <tbody id="tblBody"></tbody>
+      </table>
+      <div class="empty" id="emptyState" style="display:none">
+        Belum ada data booking.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ── Konfigurasi ── */
+    const API_BASE = 'api';  // relatif terhadap admin.php
+
+    let semuaData = [];
+
+    /* ── Format Rupiah ── */
+    function fmt(n) {
+      return 'Rp ' + Number(n).toLocaleString('id-ID');
+    }
+
+    /* ── Format tanggal ── */
+    function fmtTgl(str) {
+      if (!str) return '–';
+      return new Date(str).toLocaleDateString('id-ID', {
+        day: 'numeric', month: 'short', year: 'numeric'
+      });
+    }
+
+    /* ── Load data dari API ── */
+    async function loadBooking() {
+      try {
+        const res  = await fetch(`${API_BASE}/booking_list.php`);
+        const json = await res.json();
+
+        if (!json.sukses) throw new Error(json.pesan);
+
+        semuaData = json.data;
+        document.getElementById('banner').style.display = 'none';
+        hitungStats();
+        filterData();
+
+      } catch (err) {
+        const b = document.getElementById('banner');
+        b.className = 'banner error';
+        b.textContent = '⚠ Gagal memuat data: ' + err.message +
+          ' — Pastikan database sudah diimport dan config/database.php sudah diisi.';
+      }
+    }
+
+    /* ── Hitung statistik ── */
+    function hitungStats() {
+      document.getElementById('statTotal').textContent     = semuaData.length;
+      document.getElementById('statPending').textContent   = semuaData.filter(d => d.status === 'pending').length;
+      document.getElementById('statKonfirmasi').textContent= semuaData.filter(d => d.status === 'dikonfirmasi').length;
+      const totalPendapatan = semuaData
+        .filter(d => d.status !== 'dibatalkan')
+        .reduce((s, d) => s + parseFloat(d.total_harga), 0);
+      document.getElementById('statPendapatan').textContent = fmt(totalPendapatan);
+    }
+
+    /* ── Filter tabel ── */
+    function filterData() {
+      const q      = document.getElementById('cariNama').value.toLowerCase();
+      const status = document.getElementById('filterStatus').value;
+      const kamar  = document.getElementById('filterKamar').value;
+
+      const filtered = semuaData.filter(d => {
+        const okNama   = !q      || d.nama_tamu.toLowerCase().includes(q);
+        const okStatus = !status || d.status === status;
+        const okKamar  = !kamar  || d.tipe_kamar === kamar;
+        return okNama && okStatus && okKamar;
+      });
+
+      renderTabel(filtered);
+    }
+
+    /* ── Render baris tabel ── */
+    function renderTabel(data) {
+      const body  = document.getElementById('tblBody');
+      const empty = document.getElementById('emptyState');
+
+      if (data.length === 0) {
+        body.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+
+      body.innerHTML = data.map((d, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td class="kode">${d.kode_booking}</td>
+          <td class="bold">${d.nama_tamu}</td>
+          <td>${d.tipe_kamar}</td>
+          <td>${fmtTgl(d.tanggal_checkin)}</td>
+          <td>${fmtTgl(d.tanggal_checkout)}</td>
+          <td style="text-align:center">${d.jumlah_malam}</td>
+          <td class="total">${fmt(d.total_harga)}</td>
+          <td>
+            <select class="select-status" onchange="ubahStatus(${d.id}, this.value)">
+              ${['pending','dikonfirmasi','checkin','checkout','dibatalkan'].map(s =>
+                `<option value="${s}" ${d.status === s ? 'selected' : ''}>${s}</option>`
+              ).join('')}
+            </select>
+          </td>
+          <td style="white-space:nowrap;font-size:11px;color:#a0aec0">${fmtTgl(d.waktu_pesan)}</td>
+        </tr>
+      `).join('');
+    }
+
+    /* ── Update status booking ── */
+    async function ubahStatus(id, status) {
+      try {
+        const res  = await fetch(`${API_BASE}/booking_update.php`, {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify({ id, status })
+        });
+        const json = await res.json();
+        if (!json.sukses) alert('Gagal mengubah status: ' + json.pesan);
+        else {
+          const item = semuaData.find(d => d.id === id);
+          if (item) item.status = status;
+          hitungStats();
+        }
+      } catch {
+        alert('Koneksi gagal. Coba lagi.');
+      }
+    }
+
+    /* ── Init ── */
+    loadBooking();
+  </script>
+
+</body>
+</html>
